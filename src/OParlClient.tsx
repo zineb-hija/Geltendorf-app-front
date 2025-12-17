@@ -1,0 +1,14 @@
+import { InMemoryCache } from 'apollo-cache-inmemory';
+import ApolloClient from 'apollo-client';
+import { createHttpLink, UriFunction } from 'apollo-link-http';
+import { TIMEOUT_CONFIG } from './config/timeoutConfig';
+import createFetchWithTimeout from './helpers/fetchWithTimeout';
+
+export const OParlClient = (uri: string | UriFunction) =>
+  new ApolloClient({
+    cache: new InMemoryCache(),
+    link: createHttpLink({ 
+      uri,
+      fetch: createFetchWithTimeout(TIMEOUT_CONFIG.APOLLO.DEFAULT_TIMEOUT)
+    })
+  });
